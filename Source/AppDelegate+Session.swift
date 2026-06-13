@@ -486,7 +486,7 @@ extension AppDelegate {
         
         let isRecording = await self.captureSession.isRecording()
         guard !Task.isCancelled else { return }
-
+        
         guard manager != nil, !isRecording, let movieURL = createMovieURL() else {
             printVerbose("ERROR:\(self.className): \(#function) - Failed to start recording")
             return
@@ -500,13 +500,13 @@ extension AppDelegate {
         
         let startedAt = CFAbsoluteTimeGetCurrent()
         printVerbose("TRACE:\(self.className): \(#function) - begin ")
-
+        
         guard !Task.isCancelled else { return }
         applyRecordingParameters()
         guard !Task.isCancelled else { return }
-
+        
         let recordingStarted = await self.captureSession.startRecording(to: movieURL)
-
+        
         if recordingStarted {
             guard !Task.isCancelled else { return }
             finalizeRecordingStart(sec: sec, movieURL: movieURL)
